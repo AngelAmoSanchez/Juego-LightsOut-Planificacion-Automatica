@@ -1,5 +1,5 @@
-(define (problem iluminar-tablero)
-  (:domain luces)
+(define (problem problem_lightsout)
+  (:domain lightsout)
   
   (:objects
     c11  c12  c13  c14  c15

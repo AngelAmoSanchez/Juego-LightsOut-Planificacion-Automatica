@@ -1,19 +1,6 @@
 import re
 import copy
 
-def lightsout_domain(problem):
-
-    #  leer_problema(problem)  -->  Tiene que devolver, la matriz, una matriz que indique las celdas encendidas o apagadas 
-    # con 0 y 1 (estado inicial), y una matriza con las celdas apagadas o encendidas a las que queremos llegar (estado final)
-    matriz, matriz_inicial, matriz_objetivo = leer_pddl_problem(problem)
-
-    """
-    # problem será el problema parseado, de manera que obtengamos los objetos
-    # el estado inicial, con las celdas encendidas y apagadas presentes
-    # y los vecinos definidos (estos en realidad se pueden autodefinir al saber el tabmaño de la matriz)
-    # # habria que hacer una función vecinos que dependiese de la cantidad de filas y columnas (vamos a suponer matriz cuadrada por el momento)
-
-    """
 
 def pulsar(matriz, celda):
     copia_matriz = matriz.copy()
@@ -110,13 +97,16 @@ def leer_pddl_problem(filename):
     if not match:
         raise ValueError("No se encontraron objetos de tipo celda en el archivo PDDL.")
     celdas = match.group(1).split()
-    # Determinar estructura matricial (tamaño basado en cantidad de celdas)
-    tamaño_fila = int(len(celdas) ** 0.5)  # Suponiendo matriz cuadrada
-    matriz = [[(i+1, j+1) for j in range(tamaño_fila)] for i in range(tamaño_fila)]
+    
+    filas = max(int(c[1]) for c in celdas)
+    columnas = max(int(c[2]) for c in celdas)
 
-    estado_inicial = extraer_estado_inicial(contenido, tamaño_fila, tamaño_fila)
+    # Construir matriz de celdas
+    matriz = [[(i+1, j+1) for j in range(columnas)] for i in range(filas)]
 
-    estado_objetivo = extraer_estado_objetivo(contenido, tamaño_fila, tamaño_fila)
+    estado_inicial = extraer_estado_inicial(contenido, filas, columnas)
+
+    estado_objetivo = extraer_estado_objetivo(contenido, filas, columnas)
 
     return matriz, estado_inicial, estado_objetivo
 
@@ -214,11 +204,11 @@ def calcular_adyacencias(matriz):
 
 # Generar matriz inicial
 matriz = [
-    [0, 1, 0, 1, 0],
-    [1, 0, 1, 0, 1],
-    [0, 0, 1, 0, 0],
-    [1, 1, 0, 1, 1],
-    [0, 0, 0, 0, 0]
+    [0, 1, 0, 1, 0, 0],
+    [1, 0, 1, 0, 1, 0],
+    [0, 0, 1, 0, 0, 0],
+    [1, 1, 0, 1, 1, 0],
+    [0, 0, 0, 0, 0, 0]
 ]
 
 
