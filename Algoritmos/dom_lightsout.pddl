@@ -1,5 +1,5 @@
 (define (domain lightsout)
-  (:requirements :strips :typing :negative-preconditions :conditional-effects :forall)
+  (:requirements :strips :typing :negative-preconditions :conditional-effects)
   (:types celda)
 
   (:predicates
@@ -17,12 +17,8 @@
 
       ;; toggle vecinos
       (forall (?n - celda)
-        (when (vecino ?c ?n)
-          (and
-            (when (encendida ?n) (not (encendida ?n)))
-            (when (not(encendida ?n)) (encendida ?n))
-          )
-        )
+        (when (and (vecino ?c ?n) (encendida ?n)) (not (encendida ?n)))
+			  (when (and (vecino ?c ?n) (not (encendida ?n))) (encendida ?n))
       )
     )
   )
