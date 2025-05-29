@@ -157,7 +157,7 @@ def extraer_estado_objetivo(contenido, tamaño_fila, tamaño_columna):
 
 
 # Ejemplo de uso con archivo "problem.pddl"
-matriz, estado_inicial, estado_objetivo = leer_pddl_problem("problem_lightsout.pddl")
+matriz, estado_inicial, estado_objetivo = leer_pddl_problem("problem_lightsout_5x5.pddl")
 
 print("Matriz de celdas:")
 for fila in matriz:
