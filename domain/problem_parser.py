@@ -22,7 +22,9 @@ class LightsOutProblemParser:
         estado_inicial = LightsOutProblemParser.extraer_estado(contenido, ":init", celdas, filas, columnas)
         estado_objetivo = LightsOutProblemParser.extraer_estado(contenido, ":goal", celdas, filas, columnas)
 
-        return matriz, estado_inicial, estado_objetivo
+        vecinos = LightsOutProblemParser.extraer_vecindad(contenido, celdas)
+
+        return matriz, estado_inicial, estado_objetivo, vecinos
     
     def extraer_estado(contenido, seccion, celdas, filas, columnas):
         estado = [[0] * columnas for _ in range(filas)]  # Inicializa con 0 por defecto
@@ -44,9 +46,20 @@ class LightsOutProblemParser:
                 estado[fila][columna] = 0  # Marcar como apagada (opcional, ya es 0 por defecto)
 
         return estado
+    
+    def extraer_vecindad(contenido, celdas):
+        """Extrae las relaciones de vecindad como una lista indexada."""
+        vecinos_lista = re.findall(r'\(vecino (\w+) (\w+)\)', contenido)
+        vecinos = [[] for _ in range(len(celdas))]  # Inicializa una lista de listas
+
+        for celda1, celda2 in vecinos_lista:
+            i1, i2 = celdas.index(celda1), celdas.index(celda2)
+            vecinos[i1].append(i2)
+
+        return vecinos
 
 # Prueba con archivo PDDL
-matriz, estado_inicial, estado_objetivo = LightsOutProblemParser.leer_pddl_problem("problem_lightsout_5x5.pddl")
+matriz, estado_inicial, estado_objetivo, vecinos = LightsOutProblemParser.leer_pddl_problem("problem_lightsout_5x5.pddl")
 
 print("Matriz de celdas:")
 for fila in matriz:
@@ -58,3 +71,6 @@ print(sum(estado_inicial, []))
 
 print("\nEstado objetivo:")
 print(sum(estado_objetivo, []))
+
+print("\nVecindad:")
+print(vecinos)
