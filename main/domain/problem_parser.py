@@ -1,6 +1,6 @@
 import re
 
-class LightsOutProblemParser:
+class LightsoutProblemParser:
     def leer_pddl_problem(filename):
         with open(filename, "r") as file:
             contenido = file.read()
@@ -19,10 +19,10 @@ class LightsOutProblemParser:
         matriz = [[(i+1, j+1) for j in range(columnas)] for i in range(filas)]
 
         # Parseo del estado inicial y objetivo
-        estado_inicial = LightsOutProblemParser.extraer_estado(contenido, ":init", celdas, filas, columnas)
-        estado_objetivo = LightsOutProblemParser.extraer_estado(contenido, ":goal", celdas, filas, columnas)
+        estado_inicial = LightsoutProblemParser.extraer_estado(contenido, ":init", celdas, filas, columnas)
+        estado_objetivo = LightsoutProblemParser.extraer_estado(contenido, ":goal", celdas, filas, columnas)
 
-        vecinos = LightsOutProblemParser.extraer_vecindad(contenido, celdas)
+        vecinos = LightsoutProblemParser.extraer_vecindad(contenido, celdas)
 
         return matriz, estado_inicial, estado_objetivo, vecinos
     
@@ -59,7 +59,7 @@ class LightsOutProblemParser:
         return vecinos
 
 # Prueba con archivo PDDL
-matriz, estado_inicial, estado_objetivo, vecinos = LightsOutProblemParser.leer_pddl_problem("problem_lightsout_5x5.pddl")
+matriz, estado_inicial, estado_objetivo, vecinos = LightsoutProblemParser.leer_pddl_problem("problem_lightsout_5x5.pddl")
 
 print("Matriz de celdas:")
 for fila in matriz:
