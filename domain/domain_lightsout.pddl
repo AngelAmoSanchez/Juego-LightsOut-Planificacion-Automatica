@@ -1,0 +1,23 @@
+(define (domain lightsout-domain)
+  (:requirements :strips :typing :conditional-effects)
+  (:types celda)
+  (:predicates
+    (encendida ?c - celda)
+    (vecino ?c1 - celda ?c2 - celda)
+  )
+  (:action pulsar
+    :parameters (?c - celda)
+    :effect (and
+      (when (not (encendida ?c)) (encendida ?c))
+      (when (encendida ?c) (not (encendida ?c)))
+      (forall (?n - celda)
+        (when (and (vecino ?c ?n) (not (encendida ?n)))
+          (encendida ?n)
+        )
+        (when (and (vecino ?c ?n) (encendida ?n))
+          (not (encendida ?n))
+        )
+      )
+    )
+  )
+)
