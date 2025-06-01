@@ -59,6 +59,7 @@ class LightsoutProblemParser:
         return vecinos
 
 # Prueba con archivo PDDL
+'''
 matriz, estado_inicial, estado_objetivo, vecinos = LightsoutProblemParser.leer_pddl_problem("problem_lightsout_5x5.pddl")
 
 print("Matriz de celdas:")
@@ -74,3 +75,4 @@ print(sum(estado_objetivo, []))
 
 print("\nVecindad:")
 print(vecinos)
+'''
