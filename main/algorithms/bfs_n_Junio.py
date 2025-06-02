@@ -10,12 +10,12 @@ from domain.problem_parser import LightsoutProblemParser
 from domain.domain_lightsout import LightsoutDomain
 
 class LightsoutHeuristicSearch:
-    def __init__(self, filas, columnas, estado_objetivo, cambios, n=3):
+    def __init__(self, filas, columnas, estado_inicial, estado_objetivo, n=3):
         self.filas = filas
         self.columnas = columnas
         self.estado_objetivo = estado_objetivo
         self.celdas = filas * columnas
-        self.cambios = cambios
+        self.estado_inicial = estado_inicial
         self.n = n  # Número de estados más prometedores a expandir
 
     def objetivo(self, tablero):
@@ -31,7 +31,7 @@ class LightsoutHeuristicSearch:
         
         # Cola de prioridad (heap) ordenada por la heurística
         heap = []
-        initial_state = [0] * self.celdas
+        initial_state = self.estado_inicial
         initial_score = self.heuristica(initial_state)
         heapq.heappush(heap, (-initial_score, initial_state, []))  # Usamos negativo para max-heap
         
@@ -97,7 +97,7 @@ domain = LightsoutDomain(5, 5)  # Para tablero 5x5
 filas = 5
 columnas = 5
 estado_objetivo = [1] * (filas * columnas)  # Todas encendidas
-cambios = None  # No usado en esta implementación
+estado_inicial = [0] * (filas * columnas)  # Todas encendidas
 
-solver = LightsoutHeuristicSearch(filas, columnas, estado_objetivo, cambios, n=3)
+solver = LightsoutHeuristicSearch(filas, columnas, estado_inicial, estado_objetivo, n=3)
 tiempo, solucion, iteraciones = solver.heuristic_search()
