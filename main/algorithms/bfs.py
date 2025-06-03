@@ -5,12 +5,11 @@ from domain.domain_lightsout import LightsoutDomain
 
 class LightsoutBFS:
 
-    def __init__(self, filas, columnas, estado_objetivo, cambios):
+    def __init__(self, filas, columnas, estado_objetivo):
         self.filas = filas
         self.columnas = columnas
         self.estado_objetivo = estado_objetivo
         self.celdas = filas * columnas
-        self.cambios = cambios
 
     def objetivo(self, tablero):
         for i in range(len(self.estado_objetivo)):
@@ -52,6 +51,7 @@ class LightsoutBFS:
                     for i in range(ultima_pulsacion, self.celdas, 1):
                         nuevo_tablero = estado_actual.copy() # Copiamos el estado actual para no modificar el original
                         nuevo_tablero[i] = 1 # Se pulsa la celda i
+                        print(nuevo_tablero)
 
                         # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
                         cola['cola'].append(
@@ -142,6 +142,7 @@ class LightsoutBFS:
                     for i in range(self.celdas - 1, ultima_pulsacion - 1, -1):
                         nuevo_tablero = estado_actual.copy() # Copiamos el estado actual para no modificar el original
                         nuevo_tablero[i] = 1 # Se pulsa la celda i
+                        print(nuevo_tablero)
 
                         # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
                         pila['pila'].append(
