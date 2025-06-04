@@ -25,7 +25,7 @@ def ejecutar_bfs(filename):
         estado_inicial_lista = sum(estado_inicial, [])
         estado_objetivo_lista = sum(estado_objetivo, [])
 
-        bfs_solver = LightsoutBFS(filas, columnas, estado_objetivo_lista)
+        bfs_solver = LightsoutBFS(filas, columnas, estado_objetivo_lista, estado_inicial_lista)
         bfs_solver.bfs_fifo()
 
     except Exception as e:

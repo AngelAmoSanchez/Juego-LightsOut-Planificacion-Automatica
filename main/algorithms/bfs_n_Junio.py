@@ -31,7 +31,7 @@ class LightsoutHeuristicSearch:
         
         # Cola de prioridad (heap) ordenada por la heurística
         heap = []
-        initial_state = self.estado_inicial
+        initial_state = [0] * self.celdas
         initial_score = self.heuristica(initial_state)
         heapq.heappush(heap, (-initial_score, initial_state, []))  # Usamos negativo para max-heap
         
@@ -50,7 +50,7 @@ class LightsoutHeuristicSearch:
             iteraciones += 1
             
             # Verificar si es estado objetivo
-            tablero_simulado = [0] * self.celdas
+            tablero_simulado = self.estado_inicial
             for celda in range(self.celdas):
                 if current_state[celda] == 1:
                     tablero_simulado = pulsar.pulsar(celda, tablero_simulado.copy())
@@ -89,15 +89,3 @@ class LightsoutHeuristicSearch:
         print(f"No se encontró solución después de {iteraciones} iteraciones")
         return execution_time, None, iteraciones
 
-domain = LightsoutDomain(5, 5)  # Para tablero 5x5
-
-# Suponiendo que ya tienes cargado el dominio y problema:
-# matriz, estado_inicial, estado_objetivo, _ = LightsoutProblemParser.leer_pddl_problem("../domain/problem_lightsout_4x4.pddl")
-
-filas = 5
-columnas = 5
-estado_objetivo = [1] * (filas * columnas)  # Todas encendidas
-estado_inicial = [0] * (filas * columnas)  # Todas encendidas
-
-solver = LightsoutHeuristicSearch(filas, columnas, estado_inicial, estado_objetivo, n=3)
-tiempo, solucion, iteraciones = solver.heuristic_search()

@@ -5,11 +5,12 @@ from domain.domain_lightsout import LightsoutDomain
 
 class LightsoutBFS:
 
-    def __init__(self, filas, columnas, estado_objetivo):
+    def __init__(self, filas, columnas, estado_objetivo, estado_inicial):
         self.filas = filas
         self.columnas = columnas
         self.estado_objetivo = estado_objetivo
         self.celdas = filas * columnas
+        self.estado_inicial = estado_inicial
 
     def objetivo(self, tablero):
         for i in range(len(self.estado_objetivo)):
@@ -51,15 +52,14 @@ class LightsoutBFS:
                     for i in range(ultima_pulsacion, self.celdas, 1):
                         nuevo_tablero = estado_actual.copy() # Copiamos el estado actual para no modificar el original
                         nuevo_tablero[i] = 1 # Se pulsa la celda i
-                        print(nuevo_tablero)
 
                         # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
                         cola['cola'].append(
                             ({'tablero': nuevo_tablero, 'iteracion': i + 1}, visitados.copy())
                         )
 
-                        tablero_desde_cero = [0] * self.celdas #Tablero con todo a 0
-                        # Recorremos las celdas (del 0 al 24)
+                        tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
+                        # Recorremos las celdas
                         for celda in range(self.celdas):
                             # Si se ha pulsado la celda por la que vamos iterando
                             if nuevo_tablero[celda] == 1:
@@ -70,8 +70,8 @@ class LightsoutBFS:
                         # Si el tablero (encendido/apagado) coincide con el objetivo
                         if self.objetivo(tablero_desde_cero):
                             acciones.append(nuevo_tablero) # Se añaden las pulsaciones que hay que realizar sobre el tablero
-                            objetivo_alcanzado = True # Se marca que se ha alcanzado el objetivo
-                            break # Salimos del bucle
+                            objetivo_alcanzado = True
+                            break
 
                     iteraciones += 1 
             
@@ -81,7 +81,7 @@ class LightsoutBFS:
             elif tuple(estado_actual) not in visitados:
                 cola['combinaciones'].append(estado_actual) # La añadimos a las combinaciones de pulsaciones ya probadas
 
-                tablero_desde_cero = [0] * self.celdas # Tablero con todo a 0 (para comprobar el encendido/apagado)
+                tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
                 # Recorremos las celdas (del 0 al 24)
                 for celda in range(self.celdas):
                     if estado_actual[celda] == 1: # Si se ha pulsado la celda por la que vamos iterando
@@ -91,10 +91,10 @@ class LightsoutBFS:
                 # Si el tablero (encendido/apagado) coincide con el objetivo
                 if self.objetivo(tablero_desde_cero):
                     acciones.append(estado_actual) # Se añaden las pulsaciones que hay que realizar sobre el tablero
-                    objetivo_alcanzado = True # Se marca que se ha alcanzado el objetivo
-                    break # Salimos del bucle
+                    objetivo_alcanzado = True
+                    break
             
-            if objetivo_alcanzado: # Si se ha alcanzado el objetivo, salimos del bucle
+            if objetivo_alcanzado:
                 break
 
         # Medir tiempo de ejecución
@@ -110,7 +110,7 @@ class LightsoutBFS:
     def bfs_lifo(self):
         pulsar = LightsoutDomain(self.filas, self.columnas)
 
-        # Se utiliza una pila, que se manejará como una cola por la forma en la que se añaden y extrane los estados
+        # Se utiliza una pila, que se manejará como una cola por la forma en la que se añaden y extraen los estados
         # 'tablero' es una lista de 0 y 1 que representa las celdas que hay que pulsar (independientemente del orden)
         pila = {
             'pila': [({'tablero': [0] * self.celdas, 'iteracion': 0}, set())],
@@ -119,8 +119,6 @@ class LightsoutBFS:
 
         objetivo_alcanzado = False
         acciones = []
-
-        # Medir tiempo de ejecución
         start_time = time.time()
         iteraciones = 0
 
@@ -128,7 +126,7 @@ class LightsoutBFS:
             visitados = pila['pila'][-1][1]  # Conjunto de estados visitados del último elemento (tupla) de la pila
             ultimo_estado = pila['pila'].pop()[0] # Último diccionario (tablero - iteracion) insertado en la pila
             estado_actual = ultimo_estado['tablero'] # Último tablero insertado en la pila
-            ultima_pulsacion = ultimo_estado['iteracion'] # Última celda pulsada (para 5x5 sería hasta la 24?)
+            ultima_pulsacion = ultimo_estado['iteracion'] # Última celda pulsada 
 
             # Mientras queden celdas por pulsar (es decir, la útltima pulsada sea menor que el número de celdas)
             if ultima_pulsacion < self.celdas:
@@ -138,31 +136,28 @@ class LightsoutBFS:
                     pila['combinaciones'].append(estado_actual.copy()) # La añadimos a las combinaciones de pulsaciones ya probadas
 
                     # Se generan nuevos estados pulsando cada celda desde la última pulsación
-                    # for i in range(24, 0 - 1, -1)  --> Tendrías todas por pulsar en la 1ª iteración (del 24 al 0)
                     for i in range(self.celdas - 1, ultima_pulsacion - 1, -1):
                         nuevo_tablero = estado_actual.copy() # Copiamos el estado actual para no modificar el original
                         nuevo_tablero[i] = 1 # Se pulsa la celda i
-                        print(nuevo_tablero)
 
                         # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
                         pila['pila'].append(
                             ({'tablero': nuevo_tablero, 'iteracion': i + 1}, visitados.copy())
                         )
 
-                        tablero_desde_cero = [0] * self.celdas #Tablero con todo a 0
-                        # Recorremos las celdas (del 0 al 24)
+                        tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
+                        # Recorremos las celdas
                         for celda in range(self.celdas):
                             # Si se ha pulsado la celda por la que vamos iterando
                             if nuevo_tablero[celda] == 1:
-                                # Se hacen las pulsaciones correspondientes sobre un tablero limpio
-                                # este tablero si correspondería a encendido/apagado
+                                # Se hacen las pulsaciones correspondientes sobre el tablero con el estado inicial que nos han pasado
                                 tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy())
                         # Una vez pulsadas las celdas correspondientes
                         # Si el tablero (encendido/apagado) coincide con el objetivo
                         if self.objetivo(tablero_desde_cero):
                             acciones.append(nuevo_tablero) # Se añaden las pulsaciones que hay que realizar sobre el tablero
-                            objetivo_alcanzado = True # Se marca que se ha alcanzado el objetivo
-                            break # Salimos del bucle
+                            objetivo_alcanzado = True
+                            break
 
                     iteraciones += 1 
             
@@ -172,20 +167,20 @@ class LightsoutBFS:
             elif tuple(estado_actual) not in visitados:
                 pila['combinaciones'].append(estado_actual) # La añadimos a las combinaciones de pulsaciones ya probadas
 
-                tablero_desde_cero = [0] * self.celdas # Tablero con todo a 0 (para comprobar el encendido/apagado)
-                # Recorremos las celdas (del 0 al 24)
+                tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
+                # Recorremos las celdas
                 for celda in range(self.celdas):
                     if estado_actual[celda] == 1: # Si se ha pulsado la celda por la que vamos iterando
-                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy()) # Se hacen las pulsaciones correspondientes sobre un tablero limpio (todo apagado)
+                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy()) # Se hacen las pulsaciones correspondientes sobre el tablero
 
                 # Una vez pulsadas las celdas correspondientes
                 # Si el tablero (encendido/apagado) coincide con el objetivo
                 if self.objetivo(tablero_desde_cero):
                     acciones.append(estado_actual) # Se añaden las pulsaciones que hay que realizar sobre el tablero
-                    objetivo_alcanzado = True # Se marca que se ha alcanzado el objetivo
-                    break # Salimos del bucle
+                    objetivo_alcanzado = True
+                    break
             
-            if objetivo_alcanzado: # Si se ha alcanzado el objetivo, salimos del bucle
+            if objetivo_alcanzado:
                 break
 
         # Medir tiempo de ejecución
