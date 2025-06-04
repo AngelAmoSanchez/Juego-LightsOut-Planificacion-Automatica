@@ -93,17 +93,6 @@ class LightsoutLinearAlgebra:
         # Reconstruimos la solución como lista de índices a pulsar
         solucion = [i for i in range(self.n) if solucion_vector[i] == self.GF2(1)]
 
-        # Imprimimos la solución
-        if solucion:
-            print(f"Tiempo de ejecución: {tiempo:.4f} segundos")
-            # En este caso, hemos optado por mostrar las celdas concretas a pulsar al poderse realizar tableros hasta 15 x 15 eficientemente
-            # por lo tanto puede ser algo complicado de entender en tableros grandes. Así que mostrará unicamente las celdas a pulsar.
-            print(f"Celdas a pulsar: {solucion}")
-            # Cantidad de celdas que se han pulsado
-            print(f"Número de pulsaciones: {pulsaciones}")
-        else:
-            print(f"No se encontró solución después de {pulsaciones} pulsaciones")
-
         return solucion, len(solucion), time.time() - start_time
 
     # Resolución con mínima norma L0 si el sistema es indeterminado
@@ -173,10 +162,21 @@ class LightsoutLinearAlgebra:
         return np.array_equal(tablero_simulado, self.estado_objetivo)
 
 if __name__ == "__main__":
-    filas = 16
-    columnas = 16
+    filas = 2
+    columnas = 4
     estado_inicial = [0] * (filas * columnas)
     estado_objetivo = [1] * (filas * columnas)
 
     solver = LightsoutLinearAlgebra(filas, columnas, estado_inicial, estado_objetivo)
     solucion, pulsaciones, tiempo = solver.resolver()
+
+    # Imprimimos la solución
+    if solucion:
+        print(f"Tiempo de ejecución: {tiempo:.4f} segundos")
+        # En este caso, hemos optado por mostrar las celdas concretas a pulsar al poderse realizar tableros hasta 15 x 15 eficientemente
+        # por lo tanto puede ser algo complicado de entender en tableros grandes. Así que mostrará unicamente las celdas a pulsar.
+        print(f"Celdas a pulsar: {solucion}")
+        # Cantidad de celdas que se han pulsado
+        print(f"Número de pulsaciones: {pulsaciones}")
+    else:
+        print(f"No se encontró solución después de {pulsaciones} pulsaciones")
