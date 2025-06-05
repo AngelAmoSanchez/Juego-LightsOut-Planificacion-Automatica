@@ -66,6 +66,13 @@ echo 8 - Salir
 echo -------------------------------------
 set /p opcion_algo="Selecciona el algoritmo o la accion a ejecutar: "
 echo -------------------------------------
+if "%opcion_algo%"=="4" (
+    set /p n="Ingresa el valor de n (similares) para BFS JUNIO: "
+)
+if "%opcion_algo%"=="6" (
+     set /p heuristica="Ingresa la heuristica para A* (hamming, hadd, hmax, manhattan): "
+)
+
 if "%opcion_algo%"=="1" (
     python bfs_fifo.py %archivo%
 ) else if "%opcion_algo%"=="2" (
@@ -73,12 +80,10 @@ if "%opcion_algo%"=="1" (
 ) else if "%opcion_algo%"=="3" (
     python dfs_ej.py %archivo%
 ) else if "%opcion_algo%"=="4" (
-    set /p n="Ingresa el valor de n (similares) para BFS JUNIO: "
     python bfs_junio.py %archivo% %n%
 ) else if "%opcion_algo%"=="5" (
     python algebra_lineal.py %archivo%
 ) else if "%opcion_algo%"=="6" (
-    set /p heuristica="Ingresa la heuristica para A* (hamming, hadd, hmax, manhattan): "
     python a_star_ej.py %archivo% %heuristica%
 ) else if "%opcion_algo%"=="7" (
     goto menu_principal
