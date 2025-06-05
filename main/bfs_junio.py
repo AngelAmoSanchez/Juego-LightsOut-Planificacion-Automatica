@@ -24,7 +24,7 @@ def ejecutar_bfs_junio(filename, n):
         estado_inicial_lista = sum(estado_inicial, [])
         estado_objetivo_lista = sum(estado_objetivo, [])
 
-        bfs_solver = LightsoutHeuristicSearch(filas, columnas,  estado_inicial_lista, estado_objetivo_lista, n)
+        bfs_solver = LightsoutHeuristicSearch(filas, columnas, estado_inicial_lista, estado_objetivo_lista, n)
         bfs_solver.heuristic_search()
 
     except Exception as e:

@@ -6,6 +6,8 @@ from algorithms.astar import LightsoutAStar
 # Obtiene la ruta de la carpeta principal
 MAIN_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
+HEURISTICAS_VALIDAS = ["hamming", "hadd", "hmax", "manhattan"]
+
 def verificar_carpeta():
     """Verifica que el script se ejecuta desde la carpeta principal."""
     current_folder = os.getcwd()
@@ -16,6 +18,10 @@ def verificar_carpeta():
 def ejecutar_a_star(filename, heuristica):
     """Ejecuta A* con el archivo problem en PDDL."""
     try:
+        if heuristica not in HEURISTICAS_VALIDAS:
+            print("Opción invalida.")
+            return
+
         file_path = os.path.abspath(filename)
         matriz, estado_inicial, estado_objetivo, vecinos = LightsoutProblemParser.leer_pddl_problem(file_path)
 
@@ -24,8 +30,8 @@ def ejecutar_a_star(filename, heuristica):
         estado_inicial_lista = sum(estado_inicial, [])
         estado_objetivo_lista = sum(estado_objetivo, [])
 
-        bfs_solver = LightsoutAStar(filas, columnas, estado_objetivo_lista, estado_inicial_lista, heuristica)
-        bfs_solver.resolver()
+        a_star_solver = LightsoutAStar(filas, columnas, estado_inicial_lista, estado_objetivo_lista, heuristica)
+        a_star_solver.resolver()
 
     except Exception as e:
         print(f"Error al ejecutar A*: {e}")

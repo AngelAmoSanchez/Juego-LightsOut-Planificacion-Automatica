@@ -24,18 +24,18 @@ def ejecutar_dfs(filename):
         estado_inicial_lista = sum(estado_inicial, [])
         estado_objetivo_lista = sum(estado_objetivo, [])
 
-        bfs_solver = LightsoutDFS(filas, columnas, estado_objetivo_lista, estado_inicial_lista)
-        bfs_solver.dfs()
+        dfs_solver = LightsoutDFS(filas, columnas, estado_objetivo_lista, estado_inicial_lista)
+        dfs_solver.dfs()
 
     except Exception as e:
-        print(f"Error al ejecutar BFS: {e}")
+        print(f"Error al ejecutar DFS: {e}")
 
 if __name__ == "__main__":
     verificar_carpeta()
 
     # Verificar que se proporcionó un archivo como argumento
     if len(sys.argv) != 2:
-        print("Uso: python bfs_lifo.py <archivo_problem.pddl>")
+        print("Uso: python dfs_ej.py <archivo_problem.pddl>")
         sys.exit(1)
 
     filename = sys.argv[1]  # Obtiene el archivo pasado por comandos
