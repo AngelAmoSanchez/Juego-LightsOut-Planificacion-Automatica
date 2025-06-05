@@ -20,7 +20,7 @@ pip install galois
 
 Ahora cotinuamos con el proceso de ejecución de los algoritmos. Para ello, se ha creado un archivo `.bat` desde el que se pueden ejecutar todos los algritmos, además de crear archivos de problema para tableros de distintos tamaños. Para ejecutar este archivo (desde la carpeta `main` a la que hemos debido entrar anteirormente), ejecutamos el siguiente comando en la consola:
 ```
-./ejecutar_compelto.bat
+./ejecutar_completo.bat
 ```
 
 Una vez introducido este comando, aparecerá un menú con distintas opciones, tendrá la siguiente apariencia:
@@ -97,6 +97,13 @@ Se debe escribir la heurística que se desea utilizar con la escritura que apare
 Si se quiere ejecutar la comprobación de resolución del problema con el planificador Unified Planing y ENHSP, utilizando el dominio y problema correspondientes, se debe ejecutar el archivo `unified_planning.py` con el clásico comando de Python.
 ```
 python unified_planning.py
+```
+
+Se deberán instalar las siguienes bibliotecas si no se tienen instaladas previamente para poder hacer uso de las mismas:
+```
+pip install unified-planning
+
+pip install --pre unified-planning[enhsp]
 ```
 
 ## Integrantes
