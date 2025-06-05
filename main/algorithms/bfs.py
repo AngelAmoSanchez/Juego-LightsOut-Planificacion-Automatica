@@ -27,172 +27,140 @@ class LightsoutBFS:
 
         # Se utiliza una cola FIFO (First In, First Out) para almacenar los estados
         # 'tablero' es una lista de 0 y 1 que representa las celdas que hay que pulsar (independientemente del orden)
-        cola = {
-                'cola': deque([({'tablero': [0] * self.celdas, 'iteracion': 0}, set())]),
-                'combinaciones': []
-                }
-
-        objetivo_alcanzado = False
-        acciones = []
-
-        # Medir tiempo de ejecución
+        cola = deque([({'tablero': [0] * self.celdas, 'iteracion': 0}, set())])
+        combinaciones, acciones, objetivo_alcanzado = [], [], False
         start_time = time.time()
         iteraciones = 0
 
-        while cola['cola']:
-            visitados = cola['cola'][0][1]  # Conjunto de estados visitados del primer elemento (tupla) de la cola
-            ultimo_estado = cola['cola'].popleft()[0] # Primer diccionario (tablero - iteracion) insertado en la cola (el siguiente en la cola)
-            estado_actual = ultimo_estado['tablero'] # Primer diccionario insertado en la cola
-            ultima_pulsacion = ultimo_estado['iteracion'] # Última celda pulsada
+        while cola:
+            # Obtenemos el primer esytado de la cola (siguiendo su orden natural) y 
+            # el conjunto de estados visitados del último elemento (tupla) de la pila
+            estado, visitados = cola.popleft()
+            estado_actual, ultima_pulsacion = estado['tablero'], estado['iteracion'] # Lista de pulsaciones y última celda pulsada
 
-            # Mientras queden celdas por pulsar (es decir, la útltima pulsada sea menor que el número de celdas)
-            if ultima_pulsacion < self.celdas:
-                # Si aún no se ha visitado el estado (es decir, aún no se ha probado a pulsar esas celdas que indican el estado)
-                if tuple(estado_actual) not in visitados:
-                    visitados.add(tuple(estado_actual)) # La añadimos a visitados (para no volver a repetir)
-                    cola['combinaciones'].append(estado_actual.copy()) # La añadimos a las combinaciones de pulsaciones ya probadas
-
-                    # Se generan nuevos estados pulsando cada celda desde la última pulsación (en adelante)
-                    for i in range(ultima_pulsacion, self.celdas, 1):
-                        nuevo_tablero = estado_actual.copy() # Copiamos el estado actual para no modificar el original
-                        nuevo_tablero[i] = 1 # Se pulsa la celda i
-
-                        # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
-                        cola['cola'].append(
-                            ({'tablero': nuevo_tablero, 'iteracion': i + 1}, visitados.copy())
-                        )
-
-                        tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
-                        # Recorremos las celdas
-                        for celda in range(self.celdas):
-                            # Si se ha pulsado la celda por la que vamos iterando
-                            if nuevo_tablero[celda] == 1:
-                                # Se hacen las pulsaciones correspondientes sobre un tablero limpio
-                                # este tablero si correspondería a encendido/apagado
-                                tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy())
-                        # Una vez pulsadas las celdas correspondientes
-                        # Si el tablero (encendido/apagado) coincide con el objetivo
-                        if self.objetivo(tablero_desde_cero):
-                            acciones.append(nuevo_tablero) # Se añaden las pulsaciones que hay que realizar sobre el tablero
-                            objetivo_alcanzado = True
-                            break
-
-                    iteraciones += 1 
+            # Si ya se ha visitado el estado, saltamos a la siguiente iteración
+            if tuple(estado_actual) in visitados:
+                continue
             
-            # En el caso de que ya no queden celdas por pulsar en la rama (es decir, la última pulsación sea igual al número de celdas)
-            # esto no quiere decir que se hayan pulsado todas las celdas, sino que la última que se ha pulsado es la última del tablero
-            # Si aún no se ha visitado el estado (es decir, aún no se ha probado a pulsar esas celdas, aunque si se haya pulsado la última)
-            elif tuple(estado_actual) not in visitados:
-                cola['combinaciones'].append(estado_actual) # La añadimos a las combinaciones de pulsaciones ya probadas
+            visitados.add(tuple(estado_actual)) # Se añade el estado a los visitados
+            combinaciones.append(estado_actual.copy())
 
-                tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
-                # Recorremos las celdas (del 0 al 24)
+            # Si ya hemos pulsado en todas las celdas (es decir, nos salimos del 0 al self.celdas - 1)
+            if ultima_pulsacion >= self.celdas:
+                tablero_desde_cero = self.estado_inicial
+                # Aplicamos las pulsaciones realizadas al estado inicial del tablero
                 for celda in range(self.celdas):
-                    if estado_actual[celda] == 1: # Si se ha pulsado la celda por la que vamos iterando
-                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy()) # Se hacen las pulsaciones correspondientes sobre un tablero limpio (todo apagado)
+                    if estado_actual[celda] == 1:
+                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy())
+                # Si es el estado objetivo, salimos del bucle para devolver la solución
+                if self.objetivo(tablero_desde_cero):
+                    acciones.append(estado_actual)
+                    objetivo_alcanzado = True
+                    break
+                # Si no es el estado objetivo, seguimos explorando por la siguiente iteración
+                continue
 
+            # En caso de que la pulsación se encuentre dentro del rango (0, self.celdas - 1)
+            # Se generan nuevos estados pulsando cada celda desde la última pulsación
+            for i in range(ultima_pulsacion, self.celdas):
+                nuevo_tablero = estado_actual.copy()  # Copiamos el estado actual para no modificar el original
+                nuevo_tablero[i] = 1 # Se pulsa la celda i
+
+                # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
+                cola.append(({'tablero': nuevo_tablero, 'iteracion': i + 1}, visitados.copy()))
+
+                tablero_desde_cero = self.estado_inicial
+                # Recorremos las celdas
+                for celda in range(self.celdas):
+                    # Si se ha pulsado la celda por la que vamos iterando
+                    if nuevo_tablero[celda] == 1:
+                        # Se hacen las pulsaciones correspondientes sobre el tablero (desde el estado inicial que nos hayan pasado)
+                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy())
                 # Una vez pulsadas las celdas correspondientes
                 # Si el tablero (encendido/apagado) coincide con el objetivo
                 if self.objetivo(tablero_desde_cero):
-                    acciones.append(estado_actual) # Se añaden las pulsaciones que hay que realizar sobre el tablero
+                    acciones.append(nuevo_tablero)
                     objetivo_alcanzado = True
                     break
-            
+
+            iteraciones += 1
             if objetivo_alcanzado:
                 break
 
-        # Medir tiempo de ejecución
-        end_time = time.time()
-        execution_time = end_time - start_time
-
+        execution_time = time.time() - start_time
         print(f"Iteraciones de solución (nodos): {iteraciones}")
         print(f"Tiempo de ejecución: {execution_time:.4f} segundos")
         print(f"Solución encontrada: {acciones}")
         
-        return execution_time, acciones, cola['combinaciones']
+        return execution_time, acciones, combinaciones
+
     
     def bfs_lifo(self):
         pulsar = LightsoutDomain(self.filas, self.columnas)
 
         # Se utiliza una pila, que se manejará como una cola por la forma en la que se añaden y extraen los estados
         # 'tablero' es una lista de 0 y 1 que representa las celdas que hay que pulsar (independientemente del orden)
-        pila = {
-            'pila': [({'tablero': [0] * self.celdas, 'iteracion': 0}, set())],
-            'combinaciones': []
-        }
-
+        pila, combinaciones, acciones = [({'tablero': [0] * self.celdas, 'iteracion': 0}, set())], [], []
         objetivo_alcanzado = False
-        acciones = []
         start_time = time.time()
         iteraciones = 0
 
-        while pila['pila']:
-            visitados = pila['pila'][-1][1]  # Conjunto de estados visitados del último elemento (tupla) de la pila
-            ultimo_estado = pila['pila'].pop()[0] # Último diccionario (tablero - iteracion) insertado en la pila
-            estado_actual = ultimo_estado['tablero'] # Último tablero insertado en la pila
-            ultima_pulsacion = ultimo_estado['iteracion'] # Última celda pulsada 
+        while pila:
+            # Obtenemos el últmio estado de la pila y el conjunto de estados visitados del último elemento (tupla) de la pila
+            estado, visitados = pila.pop() 
+            estado_actual, ultima_pulsacion = estado['tablero'], estado['iteracion'] # Lista de pulsaciones y última celda pulsada
 
-            # Mientras queden celdas por pulsar (es decir, la útltima pulsada sea menor que el número de celdas)
-            if ultima_pulsacion < self.celdas:
-                # Si aún no se ha visitado el estado (es decir, aún no se ha probado a pulsar esas celdas que indican el estado)
-                if tuple(estado_actual) not in visitados:
-                    visitados.add(tuple(estado_actual)) # La añadimos a visitados (para no volver a repetir)
-                    pila['combinaciones'].append(estado_actual.copy()) # La añadimos a las combinaciones de pulsaciones ya probadas
-
-                    # Se generan nuevos estados pulsando cada celda desde la última pulsación
-                    for i in range(self.celdas - 1, ultima_pulsacion - 1, -1):
-                        nuevo_tablero = estado_actual.copy() # Copiamos el estado actual para no modificar el original
-                        nuevo_tablero[i] = 1 # Se pulsa la celda i
-
-                        # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
-                        pila['pila'].append(
-                            ({'tablero': nuevo_tablero, 'iteracion': i + 1}, visitados.copy())
-                        )
-
-                        tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
-                        # Recorremos las celdas
-                        for celda in range(self.celdas):
-                            # Si se ha pulsado la celda por la que vamos iterando
-                            if nuevo_tablero[celda] == 1:
-                                # Se hacen las pulsaciones correspondientes sobre el tablero con el estado inicial que nos han pasado
-                                tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy())
-                        # Una vez pulsadas las celdas correspondientes
-                        # Si el tablero (encendido/apagado) coincide con el objetivo
-                        if self.objetivo(tablero_desde_cero):
-                            acciones.append(nuevo_tablero) # Se añaden las pulsaciones que hay que realizar sobre el tablero
-                            objetivo_alcanzado = True
-                            break
-
-                    iteraciones += 1 
+            # Si ya se ha visitado el estado, saltamos a la siguiente iteración
+            if tuple(estado_actual) in visitados:
+                continue
             
-            # En el caso de que ya no queden celdas por pulsar en la rama (es decir, la última pulsación sea igual al número de celdas)
-            # esto no quiere decir que se hayan pulsado todas las celdas, sino que la última que se ha pulsado es la última del tablero
-            # Si aún no se ha visitado el estado (es decir, aún no se ha probado a pulsar esas celdas, aunque si se haya pulsado la última)
-            elif tuple(estado_actual) not in visitados:
-                pila['combinaciones'].append(estado_actual) # La añadimos a las combinaciones de pulsaciones ya probadas
+            visitados.add(tuple(estado_actual)) # Se añade el estado a los visitados
+            combinaciones.append(estado_actual.copy())
 
-                tablero_desde_cero = self.estado_inicial # Tablero encendido/apagado con el estado inicial que nos han pasado
+            # Si ya hemos pulsado en todas las celdas (es decir, nos salimos del 0 al self.celdas - 1)
+            if ultima_pulsacion >= self.celdas:
+                tablero_desde_cero = self.estado_inicial
+                # Aplicamos las pulsaciones realizadas al estado inicial del tablero
+                for celda in range(self.celdas):
+                    if estado_actual[celda] == 1:
+                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy())
+                # Si es el estado objetivo, salimos del bucle para devolver la solución
+                if self.objetivo(tablero_desde_cero):
+                    acciones.append(estado_actual)
+                    break
+                # Si no es el estado objetivo, seguimos explorando por la siguiente iteración
+                continue
+
+            # En caso de que la pulsación se encuentre dentro del rango (0, self.celdas - 1)
+            # Se generan nuevos estados pulsando cada celda desde la última pulsación
+            for i in range(self.celdas - 1, ultima_pulsacion - 1, -1):
+                nuevo_tablero = estado_actual.copy() # Copiamos el estado actual para no modificar el original
+                nuevo_tablero[i] = 1 # Se pulsa la celda i
+
+                # Se añade el nuvo estado generado con la pulsación realizada y la iteracion realizada
+                pila.append(({'tablero': nuevo_tablero, 'iteracion': i + 1}, visitados.copy()))
+
+                tablero_desde_cero = self.estado_inicial
                 # Recorremos las celdas
                 for celda in range(self.celdas):
-                    if estado_actual[celda] == 1: # Si se ha pulsado la celda por la que vamos iterando
-                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy()) # Se hacen las pulsaciones correspondientes sobre el tablero
-
+                    # Si se ha pulsado la celda por la que vamos iterando
+                    if nuevo_tablero[celda] == 1:
+                        # Se hacen las pulsaciones correspondientes sobre el tablero (desde el estado inicial que nos hayan pasado)
+                        tablero_desde_cero = pulsar.pulsar(celda, tablero_desde_cero.copy())
                 # Una vez pulsadas las celdas correspondientes
                 # Si el tablero (encendido/apagado) coincide con el objetivo
                 if self.objetivo(tablero_desde_cero):
-                    acciones.append(estado_actual) # Se añaden las pulsaciones que hay que realizar sobre el tablero
+                    acciones.append(nuevo_tablero)
                     objetivo_alcanzado = True
                     break
-            
+
+            iteraciones += 1
             if objetivo_alcanzado:
                 break
 
-        # Medir tiempo de ejecución
-        end_time = time.time()
-        execution_time = end_time - start_time
-
+        execution_time = time.time() - start_time
         print(f"Iteraciones de solución (nodos): {iteraciones}")
         print(f"Tiempo de ejecución: {execution_time:.4f} segundos")
         print(f"Solución encontrada: {acciones}")
         
-        return execution_time, acciones, pila['combinaciones']
+        return execution_time, acciones, combinaciones

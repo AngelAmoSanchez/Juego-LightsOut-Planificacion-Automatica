@@ -25,7 +25,14 @@ def ejecutar_dfs(filename):
         estado_objetivo_lista = sum(estado_objetivo, [])
 
         dfs_solver = LightsoutDFS(filas, columnas, estado_objetivo_lista, estado_inicial_lista)
-        dfs_solver.dfs()
+        _, pulsaciones, _ = dfs_solver.dfs()
+        pulsar = []
+        if len(pulsaciones[0]) != 0:
+            for indice, p in enumerate(pulsaciones[0]):  
+                if p == 1:
+                    pulsar.append(indice + 1)
+            print(f"Celdas a pulsar: {pulsar}")
+
 
     except Exception as e:
         print(f"Error al ejecutar DFS: {e}")

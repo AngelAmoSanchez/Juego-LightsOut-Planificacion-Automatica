@@ -26,7 +26,16 @@ def ejecutar_bfs(filename):
         estado_objetivo_lista = sum(estado_objetivo, [])
 
         bfs_solver = LightsoutBFS(filas, columnas, estado_objetivo_lista, estado_inicial_lista)
-        bfs_solver.bfs_fifo()
+        _, pulsaciones, _ = bfs_solver.bfs_fifo()
+
+        pulsar = []
+        if len(pulsaciones[0]) != 0:
+            for indice, p in enumerate(pulsaciones[0]):  
+                if p == 1:
+                    pulsar.append(indice + 1)
+            print(f"Celdas a pulsar: {pulsar}")
+
+        
 
     except Exception as e:
         print(f"Error al ejecutar BFS: {e}")

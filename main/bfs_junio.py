@@ -25,7 +25,14 @@ def ejecutar_bfs_junio(filename, n):
         estado_objetivo_lista = sum(estado_objetivo, [])
 
         bfs_solver = LightsoutHeuristicSearch(filas, columnas, estado_inicial_lista, estado_objetivo_lista, n)
-        bfs_solver.heuristic_search()
+        _, pulsaciones, _ = bfs_solver.heuristic_search()
+
+        pulsar = []
+        if pulsaciones is not None:
+            for indice, p in enumerate(pulsaciones):  
+                if p == 1:
+                    pulsar.append(indice + 1)
+            print(f"Celdas a pulsar: {pulsar}")
 
     except Exception as e:
         print(f"Error al ejecutar BFS: {e}")
