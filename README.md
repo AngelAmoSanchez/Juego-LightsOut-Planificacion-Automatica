@@ -17,6 +17,10 @@ Instalamos la bibliotecca `galois` para el algoritmo de Álgebra Lineal. Para el
 ```
 pip install galois
 ```
+También instalamos numpy:
+```
+pip install numpy
+```
 
 Ahora cotinuamos con el proceso de ejecución de los algoritmos. Para ello, se ha creado un archivo `.bat` desde el que se pueden ejecutar todos los algritmos, además de crear archivos de problema para tableros de distintos tamaños. Para ejecutar este archivo (desde la carpeta `main` a la que hemos debido entrar anteirormente), ejecutamos el siguiente comando en la consola:
 ```
