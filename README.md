@@ -98,18 +98,8 @@ Se debe escribir la heurística que se desea utilizar con la escritura que apare
 
 ### Para Unified Planning
 
-Si se quiere ejecutar la comprobación de resolución del problema con el planificador Unified Planing y ENHSP, utilizando el dominio y problema correspondientes, se debe ejecutar el archivo `unified_planning.py` con el clásico comando de Python.
-```
-python unified_planning.py
-```
-
-Se deberán instalar las siguienes bibliotecas si no se tienen instaladas previamente para poder hacer uso de las mismas:
-```
-pip install unified-planning
-
-pip install --pre unified-planning[enhsp]
-```
+Si se quiere ejecutar la comprobación de resolución del problema con el planificador Unified Planing y ENHSP, utilizando el dominio y problema correspondientes, en la carpeta `Unified Planning`, se encuentra un archivo (`Unified Planning.ipynb`) desde el que se puede ejecutar esta comprobación.
 
 ## Integrantes
 
-Este trabajo académico ha sido realizado por Ángel Amo Sánchez y Cristina Fernández Chica.
+Este trabajo académico ha sido realizado por Ángel Amo Sánchez y Cristina Fernández Chica para el departamento de Ciencias de la Computación e Inteligencia Artificial de la Universidad de Sevilla.
