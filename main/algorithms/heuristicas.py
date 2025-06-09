@@ -36,7 +36,7 @@ class LightsoutHeuristics:
 
                 # Calcular distancia Manhattan mínima a cualquier celda de estado_objetivo encendida
                 min_dist = min(
-                    abs(i1 - i2) + abs(j1 - j2)         # |filas| + |Δcolumnas|
+                    abs(i1 - i2) + abs(j1 - j2)         # |filas| + |columnas|
                     for pos in self.posiciones_obj
                     for i2, j2 in [divmod(pos, self.columnas)]
                 ) if self.posiciones_obj else 0         # Si no hay objetivos se le asigna el valor 0
