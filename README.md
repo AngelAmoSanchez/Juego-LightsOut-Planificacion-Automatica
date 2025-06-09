@@ -2,7 +2,7 @@
 
 ## Introducción
 
-EL objetivo principal de este trabajo es la realización de un sistema capaz de resolver el juego Lightsout, utilizando algoritmos de planificación automática. El sistema se representa mediante ficheros PDDL, por un lado el dominio, y por otro archivos de problema que se generará automáticamente en función del tamaño del tablero que se quiera resolver. Estos ficheros se traducen a Python para la resolución del tablero mediante el algoritmo de planificación deseado.
+El objetivo principal de este trabajo es la realización de un sistema capaz de resolver el juego Lightsout, utilizando algoritmos de planificación automática. El sistema se representa mediante ficheros PDDL, por un lado el dominio, y por otro archivos de problema que se generará automáticamente en función del tamaño del tablero que se quiera resolver. Estos ficheros se traducen a Python para la resolución del tablero mediante el algoritmo de planificación deseado.
 
 ## Cómo usar el sistema
 
@@ -13,7 +13,7 @@ cd main
 
 Antes de continuar se tienen que instalar algunas dependencias necesarias para la ejecución de algunos algoritmos.
 
-Instalamos la bibliotecca `galois` para el algoritmo de Álgebra Lineal. Para ello, ejecutamos el siguiente comando en la consola:
+Instalamos la biblioteca `galois` para el algoritmo de Álgebra Lineal. Para ello, ejecutamos el siguiente comando en la consola:
 ```
 pip install galois
 ```
@@ -22,7 +22,7 @@ También instalamos numpy:
 pip install numpy
 ```
 
-Ahora cotinuamos con el proceso de ejecución de los algoritmos. Para ello, se ha creado un archivo `.bat` desde el que se pueden ejecutar todos los algritmos, además de crear archivos de problema para tableros de distintos tamaños. Para ejecutar este archivo (desde la carpeta `main` a la que hemos debido entrar anteirormente), ejecutamos el siguiente comando en la consola:
+Ahora continuamos con el proceso de ejecución de los algoritmos. Para ello, se ha creado un archivo `.bat` desde el que se pueden ejecutar todos los algoritmos, además de crear archivos de problema para tableros de distintos tamaños. Para ejecutar este archivo (desde la carpeta `main` a la que hemos debido entrar anteriormente), ejecutamos el siguiente comando en la consola:
 ```
 ./ejecutar_completo.bat
 ```
@@ -42,7 +42,7 @@ Selecciona una opcion:
 Donde vemos "selecciona una opción", debemos introducir un número en función de lo que deseemos hacer:
 
 #### **1: Crear un nuevo archivo de problema en PDDL**. 
-Aquí debemos introducir el número de filas y de columnas que tendrá el tablero a resolver.Tendrá la siguiente apariencia:
+Aquí debemos introducir el número de filas y de columnas que tendrá el tablero a resolver. Tendrá la siguiente apariencia:
 ``` 
 === CREACION DE PROBLEMA PDDL ===
 Introduce el número de filas: 3
@@ -53,7 +53,7 @@ Presione una tecla para continuar . . .
 
 #### **2: Ejecución de algoritmos**
 
-Si elegimo esta opción, en primer lugar, nos pregunatará el archivo de problema PDDL que queremos resolver.
+Si elegimos esta opción, en primer lugar, nos preguntará el archivo de problema PDDL que queremos resolver.
 
 ```
 =====================================
@@ -87,18 +87,18 @@ Ingresa el valor de n (similares) para BFS JUNIO:
 ```
 Tras ingresar el valor, se ejecutará el algoritmo. Por defecto tiene un valor de `n=3`.
 
-En caso de seleccionar la opción 6, nos preguntará la heurística que deseamos utilizr con el algoritmo A*. Esto será de la siguiente forma:
+En caso de seleccionar la opción 6, nos preguntará la heurística que deseamos utilizar con el algoritmo A*. Esto será de la siguiente forma:
 ```
 -------------------------------------
 Selecciona el algoritmo o la accion a ejecutar: 6
 -------------------------------------
 Ingresa la heuristica para A* (hamming, hadd, hmax, manhattan):
 ```
-Se debe escribir la heurística que se desea utilizar con la escritura que aparece en los parétesis.
+Se debe escribir la heurística que se desea utilizar con la escritura que aparece en los paréntesis.
 
 ### Para Unified Planning
 
-Si se quiere ejecutar la comprobación de resolución del problema con el planificador Unified Planing y ENHSP, utilizando el dominio y problema correspondientes, en la carpeta `Unified Planning`, se encuentra un archivo (`Unified Planning.ipynb`) desde el que se puede ejecutar esta comprobación.
+Si se quiere ejecutar la comprobación de resolución del problema con el planificador Unified Planning y ENHSP, utilizando el dominio y problema correspondientes, en la carpeta `Unified Planning`, se encuentra un archivo (`Unified Planning.ipynb`) desde el que se puede ejecutar esta comprobación.
 
 ## Integrantes
 
