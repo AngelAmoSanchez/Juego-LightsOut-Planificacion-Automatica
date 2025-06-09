@@ -31,7 +31,7 @@ def ejecutar_bfs(filename):
         if len(pulsaciones[0]) != 0:
             for indice, p in enumerate(pulsaciones[0]):  
                 if p == 1:
-                    pulsar.append(indice + 1)
+                    pulsar.append(indice)
             print(f"Celdas a pulsar: {pulsar}")
 
     except Exception as e:

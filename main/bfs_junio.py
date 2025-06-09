@@ -31,7 +31,7 @@ def ejecutar_bfs_junio(filename, n):
         if pulsaciones is not None:
             for indice, p in enumerate(pulsaciones):  
                 if p == 1:
-                    pulsar.append(indice + 1)
+                    pulsar.append(indice)
             print(f"Celdas a pulsar: {pulsar}")
 
     except Exception as e:
